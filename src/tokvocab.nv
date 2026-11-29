@@ -558,20 +558,11 @@ fn scan_string(text: Str, at: Int) -> (Str, Int)
 fn hex4(text: Str, at: Int) -> Int
     var v = 0
     for k in 0..4
-        let d = hex_digit(str.byte_at_or(text, at + k, 0))
+        let d = ascii.hex_value(str.byte_at_or(text, at + k, 0))
         if d < 0
             return 0 - 1
         v = v * 16 + d
     v
-
-fn hex_digit(b: Int) -> Int
-    if b >= '0' and b <= '9'
-        return b - '0'
-    if b >= 'a' and b <= 'f'
-        return b - 'a' + 10
-    if b >= 'A' and b <= 'F'
-        return b - 'A' + 10
-    0 - 1
 
 // The integer at `at` and the offset after it, or -1 as the second value
 // when there is none.

@@ -5,6 +5,12 @@ All notable changes to tokenizers-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 — 2026-11-29
+
+### Changed
+
+- `tokvocab` calls `ascii.hex_value` for the digits of a `\u` escape in place of its private `hex_digit`. No signature or answer changes. The `novo` floor is `>= 0.26.3`.
+
 ## 0.1.1 — 2026-11-03
 
 This release requires novo 0.23.0 or later.
