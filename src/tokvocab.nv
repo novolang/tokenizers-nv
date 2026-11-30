@@ -299,7 +299,8 @@ pub fn longest_prefix(v: TokVocab, text: Str, from: Int) -> (Str, Int)
         return ("", 0 - 1)
     var probe = str.slice(text, from, total)
     while str.len(probe) > 0
-        let pos = upper_bound(v, probe)
+        // How many tokens are at or below `probe` in byte order.
+        let pos = list.lower_bound_by(v.sorted, i => (if v.tokens[i] <= probe then 0 - 1 else 1))
         if pos == 0
             return ("", 0 - 1)
         let best = v.tokens[v.sorted[pos - 1]]
@@ -371,18 +372,6 @@ fn sorted_index(tokens: [Str]) -> [Int]
     list.sort_by(idx, i => tokens[i])
     idx
 
-// How many tokens are at or below `probe` in byte order.
-fn upper_bound(v: TokVocab, probe: Str) -> Int
-    var lo = 0
-    var hi = list.len(v.sorted)
-    while lo < hi
-        let mid = (lo + hi) / 2
-        if v.tokens[v.sorted[mid]] <= probe
-            lo = mid + 1
-        else
-            hi = mid
-    lo
-
 // The smallest id among the tokens equal to `token`, the last of which
 // sits at sorted position `last`.  A vocabulary with a repeated token
 // answers the first.
@@ -397,7 +386,8 @@ fn lowest_id(v: TokVocab, last: Int, token: Str) -> Int
 
 // The id of `token` among the model's own tokens, or -1.
 fn index_of(v: TokVocab, token: Str) -> Int
-    let pos = upper_bound(v, token)
+    // How many tokens are at or below `token` in byte order.
+    let pos = list.lower_bound_by(v.sorted, i => (if v.tokens[i] <= token then 0 - 1 else 1))
     if pos == 0
         return 0 - 1
     if v.tokens[v.sorted[pos - 1]] != token

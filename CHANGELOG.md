@@ -5,6 +5,12 @@ All notable changes to tokenizers-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.3 — 2026-11-30
+
+### Changed
+
+- `tokvocab` calls `list.lower_bound_by` with a lambda at its two call sites in place of its private `upper_bound`, 10 lines.  The call runs as fast as the hand-written search on a 20,000-token vocabulary.  No signature or answer changes.  The `novo` floor is `>= 0.26.7`, the release whose lambda at the call compiles to the same loop.
+
 ## 0.1.2 — 2026-11-29
 
 ### Changed
