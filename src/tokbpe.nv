@@ -554,11 +554,10 @@ fn append_raw(sb: Int, mapped: Str) -> Str
     ""
 
 fn hex_of(n: Int) -> Str
-    let digits = "0123456789ABCDEF"
     var out = ""
     var v = n
     while v > 0 or str.len(out) < 4
-        out = str.slice(digits, v & 15, (v & 15) + 1) + out
+        out = str.from_byte(ascii.hex_digit(v, true)) + out
         v = v >> 4
     out
 

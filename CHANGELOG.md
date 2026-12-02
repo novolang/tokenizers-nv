@@ -5,6 +5,13 @@ All notable changes to tokenizers-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.4 — 2026-12-02
+
+### Changed
+
+- `tokunigram.byte_piece` and `tokbpe.hex_of` take their upper-case hexadecimal digits from `ascii.hex_digit` in place of slices of a digit string, 2 lines.  The text of every piece and of every error message is the same.  3,000,000 calls of `byte_piece` take 226 ms where the slices took 237 ms (best of five).  `tokunigram.hex_value` stays: it accepts the upper-case digits only, as the `<0xNN>` pieces of SentencePiece are written, and `ascii.hex_value` accepts both cases.
+- The `novo` floor is `>= 0.26.10`.
+
 ## 0.1.3 — 2026-11-30
 
 ### Changed
